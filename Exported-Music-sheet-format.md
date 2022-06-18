@@ -33,6 +33,8 @@ type ComposedInstrument = {
 //The whole song
 interface SerializedComposedSong {
     name: string
+    version?: 1 | | 2 | 3
+    type: 'composed'
     data: {
         isComposed: boolean        //If the song was composed but isn't in the composed format
         isComposedVersion: boolean //If the song is in the composed format
@@ -57,6 +59,8 @@ You can view an example composed song [here](https://github.com/Specy/genshin-mu
 type RecordedNote = [index:number, time:number, layer: string]
 interface RecordedSong{
     name: string 
+    version: 1 | 2
+    type: 'recorded'
     data: {
         isComposed: boolean        //If the song was composed but isn't in the composed format
         isComposedVersion: boolean //If the song is in the composed format
