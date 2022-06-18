@@ -18,16 +18,18 @@ type Pitch = "C" | "Db" | "D" | "Eb" | "E" | "F" | "Gb" | "G" | "Ab" | "A" | "Bb
 ## Composed song
 > Note that the songs will then be converted into the "Imported Music sheet format" once it's loaded in the song
 ```ts
-//Those are the layers of a note, reading from left to right, 1 = layer is selected, 0 = layer is not seleted, like binary flags
-type CombinedLayer = "0000" | "0001" | "0010" | "0011" | "0100" | "0101" | "0110" | "0111" |
-                     "1000" | "1001" | "1010" | "1011" | "1100" | "1101" | "1110" | "1111"
-
+//NOTE a layer is a hexadecimal string to be read as a bitfield, where by testing the bit at N position, you know if the layer N is toggled or not.
+//The old format used a string bitfield instead, for example "0011" for layer 3 and 4 toggled
 //A note inside of a column
-type SerializedNote = [index: number, layer: CombinedLayer]
+type SerializedNote = [index: number, layer: string]
 
 //A column, basically a beat of the song
 type SerializedColumn = [tempoChanger: number, notes: SerializedNote[]]
-
+type ComposedInstrument = {
+    name: InstrumentName
+    pitch: Pitch
+    volume: number
+}
 //The whole song
 interface SerializedComposedSong {
     name: string
@@ -38,21 +40,21 @@ interface SerializedComposedSong {
     }
     bpm: number                  //bpm of the song
     pitch: Pitch                 //The pitch of the song
-    instruments: [InstrumentName,InstrumentName,InstrumentName,InstrumentName]
+    instruments: ComposedInstrument[]
     breakpoints: number[]        //Numbers which indicate highlighted columns
     columns: SerializedColumn[]  //They indicate one beat, they contain the tempo changer and the notes
 }
 ```
 An example of a column is:
 ```ts
-[1,[[2,"1100"],[1,"0001"]]]
+[1,[[2,"7"],[1,"1"]]]
 ```
 You can view an example composed song [here](https://github.com/Specy/genshin-music/blob/dev/docs/assets/Example_Composed-Wintergatan-TOWRPN.skysheet.json)
 
 ## Recorded song
 ```ts
-type LayerIndex = 0 | 1 | 2 | 3 //MIGHT CHANGE TO 1 | 2 | 3 | 4
-type RecordedNote = [index:number, time:number, layer: LayerIndex]
+//The layer here is the same as the one in the composed song, old format might have a number instead 
+type RecordedNote = [index:number, time:number, layer: string]
 interface RecordedSong{
     name: string 
     data: {
