@@ -25,10 +25,14 @@ type SerializedNote = [index: number, layer: string]
 
 //A column, basically a beat of the song
 type SerializedColumn = [tempoChanger: number, notes: SerializedNote[]]
-type ComposedInstrument = {
-    name: InstrumentName
-    pitch: Pitch
-    volume: number
+type InstrumentNoteIcon = 'line' | 'circle' | 'border'
+interface SerializedInstrumentData{
+    name: InstrumentName //the name of the instrument
+    volume: number 
+    pitch: Pitch | ""
+    visible: boolean
+    icon: InstrumentNoteIcon //one of the icons used to show the note on the canvas 
+    alias: string
 }
 //The whole song
 interface SerializedComposedSong {
@@ -42,7 +46,7 @@ interface SerializedComposedSong {
     }
     bpm: number                  //bpm of the song
     pitch: Pitch                 //The pitch of the song
-    instruments: ComposedInstrument[]
+    instruments: SerializedInstrumentData[]
     breakpoints: number[]        //Numbers which indicate highlighted columns
     columns: SerializedColumn[]  //They indicate one beat, they contain the tempo changer and the notes
 }
@@ -66,6 +70,7 @@ interface RecordedSong{
         isComposedVersion: boolean //If the song is in the composed format
         appName: "Sky" | "Genshin" //Sky can't import Genshin songs. Genshin can import Sky songs
     }
+    instruments: SerializedInstrumentData[] //The instruments of the song, usually there is only one if it's hand recorded
     bpm: number
     pitch: PitchesType
     version: number,
